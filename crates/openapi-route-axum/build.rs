@@ -76,10 +76,10 @@ async fn is_file(path: &Path) -> bool {
     {
         return false;
     }
-    !metadata(path)
+    metadata(path)
         .await
         .expect("inspect generated asset metadata")
-        .is_directory
+        .is_file()
 }
 
 /// The tarball bytes: a local override for offline builds, else the
